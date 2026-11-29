@@ -115,3 +115,18 @@ Geräuschaufgabe der Sonderfall — nicht 0.
 als Entwurf gerechnet und gezeichnet ([[U02 Lie Factor]]) und am 23.11.2026 bestätigt. Der
 Termin für den Hörsaalvortrag ist nicht dokumentiert, abgegeben ist nichts. Ablage:
 `Prüfungsvorleistung/` ([[Abgaben (auto)]]).
+
+**Nachtrag 28.11.2026:** Für die Video-Variante liegen ein Foliensatz mit neun Folien
+(`Prüfungsvorleistung/U02_Video/U02_Vorleistung.pptx`) und ein Sprechtext vor. Das MP4 ist
+mit Ersatzstimme 5:11 lang und 10,2 MB groß (`PROBE_Ersatzstimme.mp4`); die Abgabedatei
+`Do_Trung_vorleistung.mp4` entsteht erst aus der eigenen Stimmaufnahme ([[U02 Lie Factor]]).
+
+## Erklärung zur Präsentation (Ablehnung, 29.11.2026)
+
+Die Person hat sich für die **Ablehnung** entschieden. Die Erklärung liegt als
+`Prüfungsvorleistung/Do_Trung_ablehnung.pdf` (Quelle `Do_Trung_ablehnung.tex`, eine Seite A4,
+29.11.2026 mit `tectonic` gesetzt) neben dem Video. Inhalt: Name, Matrikelnummer,
+Veranstaltung, Übungsaufgabe U02 Variante A, der Satz, dass die Präsentation in der
+Veranstaltung mit Livestream und ohne Aufzeichnung abgelehnt wird, dazu Linien für Ort/Datum
+und Unterschrift. Der Dateiname folgt der Vorgabe `Nachname_Vorname_ablehnung.pdf` (S. 1).
+**Offen:** die handschriftliche Unterschrift; abgegeben ist nichts ([[Entscheidungen]]).

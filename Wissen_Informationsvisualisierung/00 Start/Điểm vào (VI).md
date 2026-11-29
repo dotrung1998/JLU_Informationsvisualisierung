@@ -1,6 +1,6 @@
 ---
 titel: Điểm vào (VI)
-stand: 2026-11-23
+stand: 2026-11-27
 ---
 
 # Điểm vào (VI) — Informationsvisualisierung
@@ -23,7 +23,7 @@ Mã module trên tên folder: `07-BDS-15`, `07-MDS-06`, `07-MDA-11`; slide lại
 
 | Khi nào | Việc | Nguồn |
 |---|---|---|
-| đã qua: 25.10.2026 | Einstiegsseite (trang 2 portfolio) trên Stud.IP | Handout S. 1 |
+| đã nộp: 24.10.2026 (hạn 25.10.2026) | Einstiegsseite (trang 2 portfolio) trên Stud.IP | Handout S. 1; xác nhận 27.11.2026 |
 | mỗi 2 tuần | bài tập (Übungen) — **không có ngày cụ thể trong tài liệu** | Kapitel 0, slide „Ablauf“ |
 | „khoảng Giáng sinh 2026“ / sau hạn FlexNow | chia nhóm 6 người | Handout S. 2 |
 | **31.03.2027** | portfolio đầy đủ + code | Handout S. 1 |
@@ -36,9 +36,9 @@ Mã module trên tên folder: `07-BDS-15`, `07-MDS-06`, `07-MDA-11`; slide lại
    rồi dựng bài nói 3–6 phút.
 2. **Hỏi ngày trình bày.** Tài liệu không ghi ngày; phải hỏi thầy qua email hoặc trước/sau
    giờ học ([[Personen]]).
-3. ~~**Cứu trang 2.**~~ **Xong 23.11.2026:** PDF đã tạo bằng `tectonic` (1 trang A4, đủ 2
-   ảnh, „Wortzahl: 119/120“), bạn xác nhận đã nộp trên Stud.IP. Nhớ đưa trang này vào
-   portfolio **1:1, không sửa** ([[Einstiegsseite]]).
+3. ~~**Cứu trang 2.**~~ **Xong:** đã nộp **24.10.2026** (xác nhận 27.11.2026); PDF tạo
+   bằng `tectonic` ngày 23.11.2026 (1 trang A4, đủ 2 ảnh, „Wortzahl: 119/120“). Nhớ đưa
+   trang này vào portfolio **1:1, không sửa** ([[Einstiegsseite]]).
 
 ## Cấu trúc portfolio (5–10 trang)
 
@@ -70,8 +70,8 @@ Dùng cho phần nhóm ([[Gruppenarbeit]]):
 | Việc | Hạn |
 |---|---|
 | U02 Variante A: bản nháp đã có, cần xác nhận + tập nói 3–6 phút | chưa có ngày |
-| Nộp 2 file (Zustimmung PDF + MP4 ≤ 25 MB) | cùng ngày trình bày |
-| Einstiegsseite: PDF đã tạo, đã nộp (xác nhận 23.11.2026) | xong |
+| Nộp 2 file (PDF từ chối `Do_Trung_ablehnung.pdf` đã có, cần ký tay + MP4 ≤ 25 MB) | cùng ngày trình bày |
+| Einstiegsseite: PDF đã tạo, đã nộp 24.10.2026 (xác nhận 27.11.2026) | xong |
 | Đọc Kapitel 2 và 3 (tiêu chí), Kapitel 4 (loại biểu đồ) | trước khi làm bài |
 | Portfolio + code | 31.03.2027 |
 
