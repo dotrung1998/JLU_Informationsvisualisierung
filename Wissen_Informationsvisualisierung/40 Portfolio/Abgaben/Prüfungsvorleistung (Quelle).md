@@ -1,12 +1,12 @@
 ---
 titel: "Prüfungsvorleistung"
 quelle: "Abgabe/Prüfungsvorleistung"
-stand: 2026-11-23
-hash: e292e6ebf099
+stand: 2026-11-29
+hash: e3f06017f8cb
 automatisch: true
 ---
 
-> Automatisch eingelesen aus `Abgabe/Prüfungsvorleistung` am 2026-11-23. Nicht bearbeiten —
+> Automatisch eingelesen aus `Abgabe/Prüfungsvorleistung` am 2026-11-29. Nicht bearbeiten —
 > inhaltliche Arbeit gehört in die handgeschriebenen Notizen.
 
 # Prüfungsvorleistung (Quelle)
@@ -17,15 +17,98 @@ Eine Übungsaufgabe U01–U14 vorstellen; Termin nicht dokumentiert. Frist: nich
 
 | Datei | Größe | Typ | Herkunft |
 |---|---|---|---|
+| `Do_Trung_ablehnung.pdf` | 10 KB | PDF | eigene Datei |
+| `Do_Trung_ablehnung.tex` | 1 KB | TEX | eigene Datei |
 | `U02_Lie_Factor_Entwurf.pdf` | 45 KB | PDF | Fremddatei oder Vorlage |
 | `U02_Lie_Factor_Entwurf.tex` | 7 KB | TEX | Fremddatei oder Vorlage |
+| `U02_Video/Do_Trung_vorleistung.mp4` | 10636 KB | MP4 | eigene Datei |
+| `U02_Video/README.md` | 3 KB | MD | Fremddatei oder Vorlage |
+| `U02_Video/U02_Vorleistung.pptx` | 173 KB | PPTX | Fremddatei oder Vorlage |
+| `U02_Video/stimme/Aufnahme-Anleitung.md` | 2 KB | MD | Fremddatei oder Vorlage |
+| `U02_Video/stimme/stimme.m4a` | 2153 KB | M4A | Fremddatei oder Vorlage |
 | `U02_Vorschau.png` | 331 KB | PNG | Fremddatei oder Vorlage |
 
-> **Keine eigene Datei in diesem Ordner.** Was hier liegt, ist nicht die
-> eigene Abgabe ([[Portfolio Trung]]).
+> Eigene Datei vorhanden.
 
 ## Inhalt
 
+### Do_Trung_ablehnung.pdf
+
+~~~~
+Erklärung zur Prüfungsvorleistung
+Informationsvisualisierung, Wintersemester 2026/27
+
+
+Name: Trung Do
+Matrikelnummer: 8229831
+Übungsaufgabe: U02 „Eine Übertreibung messen und beheben“, Variante A
+Datum: 29.11.2026
+
+Ich lehne die Präsentation meiner Prüfungsvorleistung in der Veranstaltung mit Livestream und
+ohne Aufzeichnung ab.
+
+Die Erklärung betriﬀt ausschließlich die Form der Präsentation. Sie ist keine Aussage über die
+Abgabe der Lösung selbst.
+
+
+
+
+Ort, Datum                                                                        Unterschrift
+
+
+
+
+                                              1
+~~~~
+### Do_Trung_ablehnung.tex
+
+~~~~
+\documentclass[a4paper,11pt]{article}
+
+% Pakete
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=black, pdfauthor={Trung Do},
+  pdftitle={Erklärung zur Prüfungsvorleistung - Ablehnung}}
+
+\begin{document}
+
+{\large\bfseries Erklärung zur Prüfungsvorleistung}\\[2pt]
+Informationsvisualisierung, Wintersemester 2026/27
+
+\vspace{6mm}
+
+Name: Trung Do\\
+Matrikelnummer: 8229831\\
+Übungsaufgabe: U02 \glqq Eine Übertreibung messen und beheben\grqq{}, Variante A\\
+Datum: 29.11.2026
+
+\vspace{4mm}
+
+Ich lehne die Präsentation meiner Prüfungsvorleistung in der Veranstaltung mit Livestream
+und ohne Aufzeichnung ab.
+
+\vspace{2mm}
+
+Die Erklärung betrifft ausschlie\ss{}lich die Form der Präsentation. Sie ist keine Aussage
+über die Abgabe der Lösung selbst.
+
+\vspace{14mm}
+
+\rule{6cm}{0.4pt}\hfill\rule{6cm}{0.4pt}\\[2pt]
+Ort, Datum\hfill Unterschrift
+
+\end{document}
+~~~~
 ### U02_Lie_Factor_Entwurf.pdf
 
 ~~~~
@@ -262,6 +345,144 @@ beantwortet: 100 Prozent, 44 Prozent, 20 Prozent.
 \textbf{(3) Änd
 … (gekürzt)
 ~~~~
+### U02_Video/Do_Trung_vorleistung.mp4
+
+_Kein Text extrahiert. Datei nicht lesbar — Grund im Lauf prüfen._
+
+### U02_Video/README.md
+
+~~~~
+# U02 — Vorleistung: was hier liegt und was du abgibst
+
+| Datei | Was drin ist | Abgabe? |
+|---|---|---|
+| `U02_Vorleistung.pptx` | Foliensatz, 9 Folien im Stil der Vorlesung (JLU-Blau, Uni-Zeile, Fußzeile mit Seitenzahl). Text und Tabelle sind editierbar. | Quelle, keine Abgabe |
+| `Do_Trung_vorleistung.mp4` | **Fertiges Video mit deiner geklonten Stimme** (Qwen3-TTS 1.7B bf16, MLX, aus `stimme/stimme.m4a`). 5:09, 1920×1080, 10,39 MB. | **Ja — die Abgabedatei** |
+| `stimme/Aufnahme-Anleitung.md` | Wie du 30–40 s deiner eigenen Stimme aufnimmst. | Anleitung |
+| `stimme/stimme.m4a` | **Deine Aufnahme** (30 s). | Eingang für den Klon |
+
+Es gibt nur diese eine Videofassung. Die früheren Fassungen (XTTS v2 und die synthetische
+Piper-Stimme) sind am 29.11.2026 gelöscht; die Entscheidung steht in
+`Wissen_Informationsvisualisierung/00 Start/Entscheidungen.md`.
+
+## Die Stimme
+
+Qwen3-TTS 1.7B bf16 (`mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16`, MLX, Apache-2.0) klont
+deine Stimme aus `stimme/stimme.m4a`: Referenz sind die Sätze 1–2 der Aufnahme
+(1,15–20,00 s, hier 18,9 s). Jeder **Absatz** wird einzeln gesprochen; dazwischen liegt eine
+kurze Pause (0,26 s), der natürliche Ausklang jedes Absatzes bleibt stehen. Es gibt keinen
+Kreuzblende-Übergang; die 40 ms Überlappung lagen im 70 ms Vorlauf und haben keinen Laut
+angeschnitten. Geändert haben sich die Pause (0,26 s statt 0,40 s) und der stehen bleibende
+Ausklang (0,20 s statt 0,08 s).
+Die Zahl „44“ steht im Sprechtext als „vierundvierzig“, damit sie nicht verschluckt wird.
+
+„Lie Factor“ ist ein englischer Begriff und wird auch englisch gesprochen; im Sprechtext
+steht dafür die deutsche Lautschrift **„Lei Fekter“**, alles andere bleibt deutsch. Whisper
+(deutsch) schreibt die Stelle als „Lie-Factor“ mit, nicht als „Lieffaktor“.
+
+## Neu bauen
+
+```bash
+_build/qwen2/bin/python Wissen_Informationsvisualisierung/_tools/video/render_u02_video.py \
+    --ref Prüfungsvorleistung/U02_Video/stimme/stimme.m4a
+```
+
+Das Skript rastert `U02_Vorleistung.pptx` (ohne `--skip-frames`), spricht 28 Absätze, zieht
+jeden auf denselben Pegel, legt Grundrauschen darunter und schreibt
+`Do_Trung_vorleistung.mp4` — die vorhandene Datei wird dabei ersetzt. Das Modell liegt im
+HuggingFace-Cache (`~/.cache/huggingface`), nicht im Repository. Folien und Grafiken baut
+`build_u02_slides.py`, die Absätze stehen in `U02_Sprechtext.md`. Mit `--reuse` baut das
+Skript nur das Video aus den vorhandenen Absatz-Audios neu.
+
+## Geprüft (Messwerte, 29.11.2026)
+
+`verify_u02_video.py --video … --manifest segments-qwen.json` → **bestanden**:
+
+| Prüfung | Wert |
+|---|---|
+| Dauer | 308,9 s (5:09), Vorgabe 180–360 s |
+| Größe | 10,39 MB, Vorgabe ≤ 25 MB |
+| Bild/Ton | H.264 1920×1080 @ 30 fps, AAC 48 kHz mono |
+| Loudness | −16,6 LUFS, True Peak −1,4 dBTP, LRA 4,7 LU |
+| Pegel je Folie | −16,4 bis −15,7 dBFS (Streuung 0,7 dB) |
+| Foliengrenzen | −55,6 bis −54,0 dBFS (still) |
+| Bildabweichung | 0,11–0,41 (keine falsche Folie) |
+
+Sprechtempo: 689 Wörter in 321,1 s. Folie 5 (die längste) hat 151 Wörter in 63,8 s =
+**2,37 Wörter/s** statt 2,87 vorher — dieselbe Rate wie die übrigen Folien. Die Zahlen
+„50“ und „0,95“ auf Folie 5 wurden per Whisper (medium) gegengeprüft, nachdem das kleine
+Modell „40“ und „0,05“ gehört hatte.
+~~~~
+### U02_Video/U02_Vorleistung.pptx
+
+_Kein Text extrahiert. Datei nicht lesbar — Grund im Lauf prüfen._
+
+### U02_Video/stimme/Aufnahme-Anleitung.md
+
+~~~~
+# Stimmaufnahme für die Vorleistung — 30 Sekunden
+
+Die Vorlage braucht **eine Aufnahme von deiner Stimme**, 30–40 Sekunden reichen. Daraus
+erzeugt `render_u02_video.py` mit **Qwen3-TTS 1.7B** (MLX, Open Source, Zero-Shot-Klon) die
+deutsche Sprecherstimme für alle neun Folien.
+
+## Aufnehmen
+
+1. **QuickTime Player** öffnen → *Datei* → *Neue Audioaufnahme* (oder Sprachmemo am iPhone).
+2. Ruhiger Raum, Handy/Mikrofon etwa eine Handbreit vom Mund, gleichmäßig sprechen.
+3. Die vier Sätze unten **zweimal** lesen. Ruhig, deutlich, normale Sprechgeschwindigkeit —
+   so, wie du später im Video klingen willst.
+4. Aufnahme speichern als:
+
+```
+Prüfungsvorleistung/U02_Video/stimme/stimme.m4a
+```
+
+Nur eine Person, kein Rauschen, keine Musik. 20–40 Sekunden sind optimal; mehr als 60
+Sekunden wird abgeschnitten.
+
+## Diese vier Sätze vorlesen
+
+> Guten Tag. Ich stelle Ihnen die Übungsaufgabe U02 vor: Eine Übertreibung messen und
+> beheben, Variante A.
+>
+> Die Daten sind zwei Messwerte: 50 und 60 Einheiten. Bezug ist immer der erste Wert.
+>
+> Fassung A sind zwei Balken, die Achse beginnt bei 40.
+>
+> Der Lie Factor ist die relative grafische Änderung geteilt durch die relative
+> Datenänderung.
+
+## Was danach passiert
+
+```bash
+_build/qwen2/bin/python \
+    Wissen_Informationsvisualisierung/_tools/video/render_u02_video.py \
+    --ref Prüfungsvorleistung/U02_Video/stimme/stimme.m4a
+```
+
+Das Modell wird beim ersten Lauf einmalig geladen (MLX, Apple Silicon), danach läuft es
+lokal — ohne Konto, ohne API-Schlüssel, ohne Kosten. Ergebnis:
+`Prüfungsvorleistung/U02_Video/Do_Trung_vorleistung.mp4`.
+
+Die Aufnahme wird nur gelesen, nie überschrieben. Welche Datei die Abgabe ist, steht in
+`Prüfungsvorleistung/U02_Video/README.md`.
+
+---
+
+## Ghi âm giọng (tóm tắt tiếng Việt)
+
+- Mở **QuickTime Player** → *File* → *New Audio Recording* (hoặc ghi âm bằng iPhone).
+- Phòng yên tĩnh, micro cách miệng khoảng một gang tay.
+- Đọc **4 câu tiếng Đức ở trên hai lần**, giọng bình thường, rõ ràng.
+- Lưu thành `Prüfungsvorleistung/U02_Video/stimme/stimme.m4a`.
+- Sau đó chạy đúng lệnh ở trên: Qwen3-TTS tạo giọng bạn cho cả 9 slide và ghép thành
+  `Do_Trung_vorleistung.mp4`. Bản ghi âm chỉ được đọc, không bị sửa.
+~~~~
+### U02_Video/stimme/stimme.m4a
+
+_Kein Text extrahiert. Datei nicht lesbar — Grund im Lauf prüfen._
+
 ### U02_Vorschau.png
 
 _Kein Text extrahiert (Bild). Inhalt noch nicht beschrieben — als offenen Punkt im Vault vermerken._

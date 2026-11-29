@@ -6,6 +6,7 @@ titel: Ingest Log
 
 | Zeitpunkt | Aktion | Quelle | Ziel |
 |---|---|---|---|
+| 2026-11-29 16:59 | geändert | `Abgabe/Prüfungsvorleistung` | `40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md` |
 | 2026-11-23 03:06 | geändert | `Abgabe/Prüfungsvorleistung` | `40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md` |
 | 2026-11-23 02:54 | neu | `Abgabe/Prüfungsvorleistung` | `40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md` |
 | 2026-11-23 02:48 | geändert | `Abgabe/Visual 3. Semester` | `40 Portfolio/Abgaben/Einstiegsseite (Quelle).md` |

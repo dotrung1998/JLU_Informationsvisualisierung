@@ -121,3 +121,17 @@ Status: geändert
 Board-Struktur: ok (Kanban-Plugin)
 ---
 Discord: gesendet (HTTP 204, 204, 2 Nachrichten)
+=== 2026-11-29 16:59:46 ===
+Lauf 2026-11-29 16:59
+  neu:         0
+  geändert:    1
+  unverändert: 6
+  Abgaben-Tabelle aktualisiert: 10 Kurs/Abgaben (auto).md
+  Abdeckung:   17 Notiz, 2 manuell, 2 ausgeschlossen, 0 unbekannt
+  Abgabeordner ohne bekannte Frist: Prüfungsvorleistung
+---
+Board: unverändert
+Status: geändert
+Board-Struktur: ok (Kanban-Plugin)
+---
+Discord: gesendet (HTTP 204, 204, 2 Nachrichten)

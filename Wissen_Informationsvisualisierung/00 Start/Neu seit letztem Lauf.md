@@ -1,11 +1,11 @@
 ---
 titel: Neu seit letztem Lauf
-stand: 2026-11-23
+stand: 2026-11-29
 ---
 
 # Neu seit letztem Lauf
 
-Lauf: 2026-11-23 03:06
+Lauf: 2026-11-29 16:59
 
 ## Neu (0)
 
@@ -15,12 +15,12 @@ _nichts_
 
 - `Abgabe/Prüfungsvorleistung`
 
-## Unverändert: 8 Quellen
+## Unverändert: 6 Quellen
 
 ## Abdeckung
 
-- Quellen gesamt: **14**
-- durch Notiz: 11 · manuell beschrieben: 2 · ausgeschlossen: 1 · **unbekannt: 0**
+- Quellen gesamt: **21**
+- durch Notiz: 17 · manuell beschrieben: 2 · ausgeschlossen: 2 · **unbekannt: 0**
 
 Alle Quellen sind erfasst oder begründet ausgeschlossen.
 

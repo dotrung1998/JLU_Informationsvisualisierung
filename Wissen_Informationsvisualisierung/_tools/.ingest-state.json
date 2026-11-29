@@ -41,9 +41,12 @@
   },
   "Abgabe/Prüfungsvorleistung": {
     "anhang_dir": "90 Anhänge/Abgaben/Prüfungsvorleistung",
-    "eingelesen": "2026-11-23 03:06",
-    "hash": "e292e6ebf0998d9c68f6d2c9f21dc40cd7649296f180a15abacccb04c9672928",
+    "eingelesen": "2026-11-29 16:59",
+    "hash": "e3f06017f8cb71a076d29ac3d2541520579d3dddb6f71fddbef5ae39536bbc81",
     "ohne_text": [
+      "U02_Video/Do_Trung_vorleistung.mp4",
+      "U02_Video/U02_Vorleistung.pptx",
+      "U02_Video/stimme/stimme.m4a",
       "U02_Vorschau.png"
     ],
     "v": 1,

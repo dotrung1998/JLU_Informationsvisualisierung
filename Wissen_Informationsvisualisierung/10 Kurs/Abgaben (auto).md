@@ -1,17 +1,17 @@
 ---
 titel: Abgaben (auto)
-stand: 2026-11-28
+stand: 2026-11-29
 automatisch: true
 ---
 
 # Abgaben (automatisch)
 
-Lauf: 2026-11-28 16:57. Quelle: die Abgabeordner im Projektordner.
+Lauf: 2026-11-29 16:59. Quelle: die Abgabeordner im Projektordner.
 
 | Ordner | Was | Frist | Dateien | Stand |
 |---|---|---|---|---|
 | `Visual 3. Semester` | Einstiegsseite | 2026-10-25 | 5 | eigene PDF vorhanden |
-| `Prüfungsvorleistung` | Prüfungsvorleistung | — | 3 | **nur Fremddateien** |
+| `Prüfungsvorleistung` | Prüfungsvorleistung | — | 10 | eigene PDF vorhanden |
 | `e-Portfolio/Portfolio` | e-Portfolio – Portfolio | 2027-03-31 | 0 | leer |
 | `e-Portfolio/Programmcode` | e-Portfolio – Programmcode | 2027-03-31 | 0 | leer |
 

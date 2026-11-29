@@ -1,5 +1,5 @@
 {
-  "stand": "2026-11-28 16:57",
+  "stand": "2026-11-29 16:59",
   "dateien": [
     {
       "pfad": "00_Materialien/Handout_Informationsvisualisierung.pdf",
@@ -38,6 +38,18 @@
       "grund": "Download-Liste des Lernportals (Name, Größe, Uploader, Downloadzahl, Datum, Pfad) — Metadaten zu den fünf PDFs, kein fachlicher Inhalt"
     },
     {
+      "pfad": "Prüfungsvorleistung/Do_Trung_ablehnung.pdf",
+      "status": "notiz",
+      "ziel": "40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md",
+      "grund": ""
+    },
+    {
+      "pfad": "Prüfungsvorleistung/Do_Trung_ablehnung.tex",
+      "status": "notiz",
+      "ziel": "40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md",
+      "grund": ""
+    },
+    {
       "pfad": "Prüfungsvorleistung/U02_Lie_Factor_Entwurf.pdf",
       "status": "notiz",
       "ziel": "40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md",
@@ -45,6 +57,36 @@
     },
     {
       "pfad": "Prüfungsvorleistung/U02_Lie_Factor_Entwurf.tex",
+      "status": "notiz",
+      "ziel": "40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md",
+      "grund": ""
+    },
+    {
+      "pfad": "Prüfungsvorleistung/U02_Video/Do_Trung_vorleistung.mp4",
+      "status": "notiz",
+      "ziel": "40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md",
+      "grund": ""
+    },
+    {
+      "pfad": "Prüfungsvorleistung/U02_Video/README.md",
+      "status": "ausgeschlossen",
+      "ziel": "",
+      "grund": "Projektbeschreibung, kein Kursmaterial"
+    },
+    {
+      "pfad": "Prüfungsvorleistung/U02_Video/U02_Vorleistung.pptx",
+      "status": "notiz",
+      "ziel": "40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md",
+      "grund": ""
+    },
+    {
+      "pfad": "Prüfungsvorleistung/U02_Video/stimme/Aufnahme-Anleitung.md",
+      "status": "notiz",
+      "ziel": "40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md",
+      "grund": ""
+    },
+    {
+      "pfad": "Prüfungsvorleistung/U02_Video/stimme/stimme.m4a",
       "status": "notiz",
       "ziel": "40 Portfolio/Abgaben/Prüfungsvorleistung (Quelle).md",
       "grund": ""
@@ -96,9 +138,9 @@
     "Prüfungsvorleistung"
   ],
   "zaehlung": {
-    "notiz": 11,
+    "notiz": 17,
     "manuell": 2,
-    "ausgeschlossen": 1,
+    "ausgeschlossen": 2,
     "unbekannt": 0
   }
 }
