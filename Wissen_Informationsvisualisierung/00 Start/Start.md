@@ -1,6 +1,6 @@
 ---
 titel: Start
-stand: 2026-11-25
+stand: 2026-11-29
 status: aktiv
 ---
 
@@ -43,9 +43,9 @@ gemeinsame Gruppenteil muss in allen Portfolios der Gruppe identisch sein.
 
 - 12.10./14.10.2026: Auftakt mit der Projektion vom 12.10.; Erwartungsabfrage, Ablauf,
   Prüfungsformen ([[Kapitel 00 Organisatorisches]], [[Kapitel 01 Einleitung und Motivation]]).
-- Bis 25.10.2026: **Einstiegsseite** über Stud.IP abzugeben (Handout S. 1). Die Datei
-  `Do_Trung_*_Einstiegsseite.tex` mit zwei fotografierten Handskizzen liegt im Ordner
-  `Visual 3. Semester/`; **ein Abgabenachweis fehlt** und es liegt keine PDF daneben
+- Bis 25.10.2026: **Einstiegsseite** über Stud.IP abzugeben (Handout S. 1). Sie wurde am
+  24.10.2026 laut Angabe eingereicht; `.tex` und PDF (23.11.2026 gesetzt) mit zwei
+  fotografierten Handskizzen liegen im Ordner `Visual 3. Semester/`. Eine Quittung fehlt
   ([[Einstiegsseite]]).
 - 15.11.2026: Übungsaufgaben zu Kapitel 1–5 (U01–U14) im Lernportal, je Aufgabe eine
   Variante A und B ([[Prüfungsvorleistung]]).
@@ -60,7 +60,7 @@ gemeinsame Gruppenteil muss in allen Portfolios der Gruppe identisch sein.
 - 23.11.2026: U02 (Lie Factor) als Entwurf gerechnet und gezeichnet: Lie Factor 5,00 für
 den Balken mit Basis 40, 2,20 für das flächenskalierte Piktogramm, Fassung C mit Achse ab 0
 ([[U02 Lie Factor]]). Nichts abgegeben, Termin offen.
-- 23.11.2026: Einstiegsseite abgeschlossen. Die Abgabe am 25.10.2026 ist laut Angabe der
+- 23.11.2026: Einstiegsseite abgeschlossen. Die Abgabe am 24.10.2026 ist laut Angabe der
   Person erfolgt, die PDF wurde mit `tectonic` gesetzt (eine Seite A4, „Wortzahl: 119/120“,
   beide Fotos eingebettet) und liegt neben der `.tex` ([[Einstiegsseite]]). Nächster Schritt
   ist die Wahl der Übungsaufgabe ([[Prüfungsvorleistung]]).
@@ -122,6 +122,39 @@ den Balken mit Basis 40, 2,20 für das flächenskalierte Piktogramm, Fassung C m
   und die Vorschau folgt der Lesesprache (Deutsch/Tiếng Việt, mit Hinweis bei fehlender
   Übersetzung); alle 28 Links in beiden Sprachen und beiden Breiten geprüft
   ([[Entscheidungen]]).
+- 28.11.2026: U02 als **Foliensatz und Video** gebaut: neun Folien im Stil der
+  Vorlesung (JLU-Blau, Uni-Zeile, Fußzeile), Sprechtext je Folie, MP4 5:05 in 1080p30 mit
+  9,86 MB. Gesprochen von der neuronalen Open-Source-Stimme **Piper `thorsten-high`** (aus
+  drei Stimmen nach Messwerten gewählt); die eigene Stimmaufnahme fehlt weiterhin, daraus
+  entsteht per Befehl `Do_Trung_vorleistung.mp4` ([[U02 Lie Factor]], [[Entscheidungen]]).
+- 27.11.2026: Abgabedatum der Einstiegsseite auf **24.10.2026** korrigiert (vorher
+  25.10.2026); die PDF bleibt der Stand vom 23.11.2026. Das Dashboard führt die Abgabe
+  damit als erledigt, nicht als überfällig ([[Entscheidungen]], [[Einstiegsseite]]).
+- 29.11.2026: U02-**Video mit geklonter Stimme** neu gebaut: `Do_Trung_vorleistung.mp4` aus
+  `stimme/stimme.m4a` (XTTS v2), 5:07, 10,39 MB, −16,2 LUFS, True Peak −1,3 dBTP, Pegel je
+  Folie −16,1 bis −16,5 dBFS, an jeder Foliengrenze −74 dBFS (Grundrauschen, Bild und Ton
+  stehen). Der Text wird **nur an Satzgrenzen** geteilt — 23 Nähte, alle an einer Satzgrenze —
+  und mit einer absichtlichen Pause von **0,35–0,43 s** verbunden (vorher 0,13–0,24 s); jedes
+  Stück wird auf denselben Sprachpegel gezogen (Streuung 3,1 → 0,26 dB), unter der Spur liegt
+  ein Grundrauschen (Pausen −77,0 bis −75,6 dBFS, Streuung 1,5 dB statt 102,5 dB). Whisper:
+  10,8 % Wortfehler über 629 Wörter, keine fehlende Passage. Die Piper-Fassung (5:05, 9,84 MB)
+  bleibt als Alternative liegen. Die Grafiken sind am 29.11. geprüft: Balken sitzen auf der
+  Grundlinie 40, die Wertachse ist beschriftet, das Piktogramm im Vergleichspanel trägt die
+  Zahlen 50/60 ([[U02 Lie Factor]], [[Entscheidungen]]).
+- 29.11.2026: U02-**Video auf Qwen3-TTS umgestellt** und die alten Fassungen entfernt.
+  `Do_Trung_vorleistung.mp4` spricht jetzt mit Qwen3-TTS 1.7B bf16 (MLX, Referenz 18,9 s aus
+  `stimme/stimme.m4a`): 308,9 s (5:09), 10,39 MB, −16,6 LUFS, TP −1,4 dBTP, Pegel je Folie
+  −16,4 bis −15,7 dBFS, an jeder Foliengrenze −55,6 bis −54,0 dBFS, Bildabweichung 0,11–0,41;
+  `verify_u02_video.py` bestanden. Gesprochen wird absatzweise (28 Absätze, 0,40 s Pause),
+  „Lie Factor“ als „Lei Fekter“ englisch, Folie 5 mit 0,94 Tempo (2,37 statt 2,87 Wörter/s);
+  die Absätze sind ohne Kreuzblende verbunden, nur mit kurzer Pause und natürlichem Ausklang.
+  XTTS v2, Piper und die Hörprobe sind gelöscht (`_build/tts`, `_build/piper`, alte MP4s);
+  `_build/qwen2` bleibt für weitere Aufgaben ([[U02 Lie Factor]], [[Entscheidungen]]).
+- 29.11.2026: **Erklärung zur Prüfungsvorleistung** gesetzt, als **Ablehnung**:
+  `Prüfungsvorleistung/Do_Trung_ablehnung.pdf` (eine Seite A4, `tectonic`, Quelle
+  `Do_Trung_ablehnung.tex`) mit Dateinamen nach der Vorgabe
+  `Nachname_Vorname_ablehnung.pdf`; offen ist nur die Unterschrift ([[Prüfungsvorleistung]],
+  [[Entscheidungen]]).
 - **Offen:** Termine der Übungsabgaben, Termin der eigenen Präsentation, Zeitpunkt der
   Gruppeneinteilung, Wahl der Aufgabe und der Variante ([[Offene Entscheidungen]]).
 

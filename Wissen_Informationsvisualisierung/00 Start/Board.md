@@ -1,6 +1,6 @@
 ---
 titel: Board
-stand: 2026-11-23
+stand: 2026-11-27
 kanban-plugin: board
 ---
 
@@ -25,12 +25,12 @@ Kette: AUFGABE → RECHNUNG → PRÄSENTATION → GRUPPENTEIL → PORTFOLIO → 
 
 
 ## Doing
-- [ ] **VORLEISTUNG · U02 Lie Factor vorbereiten und vorstellen** #person — Variante A bestätigt, Rechnung und Entwurf stehen (Lie Factor 5,00 für A, 2,20 für B), 3–6 Min.; Termin nicht dokumentiert, nichts abgegeben · → [[U02 Lie Factor]]
+- [ ] **VORLEISTUNG · U02 Lie Factor vorbereiten und vorstellen** #person — Variante A bestätigt; Foliensatz (9 Folien) und Sprechtext stehen, ein geprüftes MP4: `Do_Trung_vorleistung.mp4` mit geklonter Stimme (Qwen3-TTS, 5:09, 10,39 MB), XTTS und Piper gelöscht; die Ablehnungs-PDF ist gesetzt (`Do_Trung_ablehnung.pdf`, Unterschrift offen), es fehlt nur die Abgabe in Stud.IP; Termin nicht dokumentiert · → [[U02 Lie Factor]]
 - [ ] **SEITE2 · Einstiegsseite als Seite 2 übernehmen** #person — unverändert 1:1; Text, Skizzen und Fußnote stehen in der Datei · → [[Einstiegsseite]]
 
 
 ## Done
-- [x] **EINSTIEG-UPLOAD · Einstiegsseite in Stud.IP bestätigen** #person — laut Angabe der Person am 25.10.2026 eingereicht; eine Quittung liegt nicht im Projekt · → [[Einstiegsseite]]
+- [x] **EINSTIEG-UPLOAD · Einstiegsseite in Stud.IP bestätigen** #person — laut Angabe der Person am 24.10.2026 eingereicht; eine Quittung liegt nicht im Projekt · → [[Einstiegsseite]]
 - [x] **EINSTIEG-PDF · Einstiegsseite als PDF setzen** #person — 23.11.2026 mit `tectonic`: eine Seite A4, beide Fotos eingebettet, kein Platzhalter, „Wortzahl: 119/120“ · beleg: "Visual 3. Semester/Do_Trung_8229831_Einstiegsseite.pdf" · → [[Schreibregeln für .tex-Abgaben]] · Beleg vorhanden
 - [x] **VAULT · Gedächtnis und Automatik eingerichtet** #auto — Struktur und Werkzeuge wie im Schwesterprojekt; Beleg: `Wissen_Informationsvisualisierung/_tools/ingest.py` · → [[Start]]
 - [x] **MATERIAL · Kursmaterial eingelesen** #auto — fünf PDFs in `00_Materialien/`, automatische Notizen in `10 Kurs/` · → [[Ingest Log]]

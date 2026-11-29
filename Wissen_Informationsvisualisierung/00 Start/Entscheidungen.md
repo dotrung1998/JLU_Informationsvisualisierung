@@ -682,3 +682,444 @@ Query halten (Reload ohne Query verliert ihn); die Mitgliederliste unter 1180 px
 Vorschau unter 900 px als Vollflächen-Overlay lassen (blockiert den Chip, im Test bei 390 px
 reproduziert); bei VI auf den deutschen Anker springen (Sprachwechsel statt Übersetzung).
 
+## 2026-11-27 — Abgabedatum der Einstiegsseite auf 24.10.2026 korrigiert
+
+**Entscheidung.** Die Einstiegsseite wurde nach Angabe der einreichenden Person am
+**24.10.2026** über Stud.IP eingereicht, nicht am 25.10.2026. Das Datum aus dem Eintrag vom
+23.11.2026 wird damit korrigiert; die dortige Formulierung bleibt als damaliger Stand
+stehen. Die Frist des Handouts (bis 25.10.2026) bleibt unverändert. Eine Quittung aus
+Stud.IP liegt weiterhin nicht im Projekt.
+
+**Grund.** Die Person hat das Datum in der Sitzung vom 27.11.2026 berichtigt. Für die
+Erinnerungen und das Dashboard ist der tatsächliche Upload-Tag maßgeblich, nicht der Tag,
+an dem die PDF lokal neu gesetzt wurde (23.11.2026). Die Seite ist damit vor der Frist
+abgegeben und keine offene oder überfällige Abgabe.
+
+**Verworfen.** Das alte Datum 25.10.2026 stehen lassen (widerspricht der aktuellen Angabe);
+den Eintrag vom 23.11.2026 rückwirkend ändern (der Vault soll den damaligen Stand und die
+Korrektur getrennt zeigen); die Abgabe aus der Erinnerung löschen (der Nachweis und die
+PDF-Historie bleiben wichtig).
+
+
+## 2026-11-28 — U02-Vortrag als Foliensatz und Video im Stil der Vorlesung
+
+**Entscheidung.** Die Prüfungsvorleistung U02 (Variante A) wird als aufgezeichnetes Video
+eingereicht. Dafür liegen ein Foliensatz mit neun Folien (`U02_Vorleistung.pptx`, 16:9,
+JLU-Blau `#0069B3`, Uni-Zeile oben rechts, Fußzeile mit Seitenzahl wie in den
+Vorlesungsfolien) und ein Sprechtext je Folie (`_tools/video/U02_Sprechtext.md`) vor. Das
+Video ist auf **5:05** angelegt (Rahmen 3–6 Minuten; die Folien nennen 5–10, der Widerspruch
+bleibt stehen). Erzeugt wird beides mit `_tools/video/build_u02_slides.py` und
+`_tools/video/render_u02_video.py`.
+
+**Grund.** Das Übungsblatt verlangt MP4 bis 25 MB und drei Kriterien; ein Foliensatz im Stil
+der Vorlesung zeigt Rechnung und die drei Fassungen, ohne den Vortrag zu überladen. 5:05
+liegt in beiden genannten Rahmen (3–6 und 5–10 Minuten), deshalb diese Länge.
+
+**Verworfen.** Nur der LaTeX-Entwurf als Bild (keine Führung durch die drei Kriterien); ein
+zusätzlicher Vortrag über Variante B (verlängert über 6 Minuten); eine fremde Sprechstimme
+ohne Klon (die Person will die eigene Stimme).
+
+## 2026-11-28 — Stimme: XTTS v2 lokal, Ersatzstimme nur als gekennzeichnete Probe
+
+**Entscheidung.** Für die Sprecherstimme wird **XTTS v2** (Coqui TTS, Open Source,
+Zero-Shot-Klon aus 20–40 s Referenz) lokal auf der CPU eingesetzt; die Aufnahme der Person
+gehört nach `Prüfungsvorleistung/U02_Video/stimme/stimme.m4a`. Solange sie fehlt, entsteht
+eine **gekennzeichnete Probe** `PROBE_Ersatzstimme.mp4` mit der macOS-Stimme Anna — nicht
+die Abgabedatei.
+
+**Grund.** XTTS v2 ist der verbreitetste frei nutzbare Klon für Deutsch und läuft ohne Konto,
+Schlüssel und Kosten. Die Abgabedatei `Do_Trung_vorleistung.mp4` entsteht erst aus der
+eigenen Aufnahme.
+
+**Verworfen.** Cloud-TTS (Konto, Kosten, Stimme nicht die eigene); die Probe als Abgabe
+umbenennen (dann wäre die Stimme nicht die der Person).
+
+## 2026-11-28 — Neuronale Stimme: Piper `thorsten-high` ersetzt die Systemstimme
+
+**Entscheidung.** Die macOS-Stimme `say` (Anna) ist aus dem U02-Video entfernt. Gesprochen
+wird jetzt von **Piper** (Open Source, lokal, ohne Konto) mit dem Modell
+`de_DE-thorsten-high` (22,05 kHz). Datei:
+`Prüfungsvorleistung/U02_Video/U02_Vorleistung_neuronale-Stimme_Piper-thorsten-high.mp4`,
+5:05 lang, 9,86 MB, 1920×1080, H.264 + AAC, −16,2 LUFS.
+
+**Vergleich (gemessen, `_tools/video/eval_piper_voices.py`, gleicher Probetext mit 110 Wörtern):**
+
+| Stimme | Abtastrate | Stufe | WER (Whisper) | Rolloff 95 % | Tempo |
+|---|---|---|---|---|---|
+| `thorsten-high` | 22,05 kHz | high | 17,4 % | 580 Hz | 153 W/min |
+| `eva_k-x_low` | 16 kHz | x_low | 15,7 % | 1633 Hz | 129 W/min |
+| `kerstin-medium` | 22,05 kHz | medium | 18,2 % | 2970 Hz | 139 W/min |
+
+**Grund.** `thorsten-high` ist die einzige „high"-Stufe und die einzige Stimme mit 22,05 kHz
+und Studio-Datensatz; die Wortfehlerraten liegen 1,7 Punkte auseinander und damit im Rauschen
+einer Transkription über 110 Wörter (Lange Komposita wie „Toleranz" werden bei allen drei
+verhört). `eva_k` ist mit 16 kHz schmalbandiger, `kerstin` hat die höchste Fehlerrate. Zahlen
+werden von allen drei korrekt gelesen („50 und 60 Einheiten", „5,00", „0,95 bis 1,05").
+Die Wahl stützt sich auf Messwerte, nicht auf eine Hörprobe — gehört hat die Stimme niemand.
+
+**Verworfen.** `eva_k-x_low` (16 kHz), `kerstin-medium` (höchste WER), macOS `say`
+(robotisch), das Piper-Video als „eigene Stimme" ausgeben (es ist eine Kunststimme und im
+Dateinamen so benannt).
+
+## 2026-11-29 — Video mit geklonter Stimme: 5:54, Tempo bleibt bei 1,15
+
+**Entscheidung.** `Do_Trung_vorleistung.mp4` ist gebaut: `stimme/stimme.m4a` (30 s) als
+Referenz, XTTS v2 lokal, neun Folien wie im Piper-Video. Gemessen (`verify_u02_video.py`):
+354,31 s (5:54), 11,13 MB, 1920×1080, H.264 + AAC 48 kHz mono, −16,1 LUFS, True Peak
+−1,3 dBTP, Pegel je Folie −16,0 bis −17,6 dBFS, Bildabweichung 0,11–0,41 von 255, an jeder
+Foliengrenze −91 dBFS Stille.
+
+**Grund für 5:54 statt 5:05.** XTTS spricht den Text in 400,9 s (6:41); `atempo` ist auf 1,15
+begrenzt, damit die Stimme nicht gehetzt klingt. 5:54 liegt in 3–6 Minuten und ebenso in
+5–10 Minuten, also in beiden Fassungen der Vorgabe.
+
+**Verworfen.** `atempo` auf 1,31 erhöhen (Ziel 5:05, aber hörbar schnell und mit Artefakten);
+den Sprechtext kürzen (hätte Deck und Skript geändert, obwohl beide geprüft sind); die
+Piper-Fassung als Abgabe ausgeben (Kunststimme, nicht die eigene).
+
+## 2026-11-29 — ffmpeg 9.1 hängt bei 24 kHz → 48 kHz: afconvert und feste Verstärkung
+
+**Befund.** Der Klon-Lauf blieb 26 Minuten bei 48 Byte Ausgabedatei stehen (eine CPU bei
+99 %). Nachgestellt: ein 5-Sekunden-Schnitt mit `-ar 48000` auf dem 24-kHz-Ton von XTTS
+bleibt bei 0,61 s Medienzeit hängen und wird immer langsamer; ohne Resampling sowie mit
+`loudnorm` oder `ebur128` allein läuft derselbe Schnitt in 0,05 s. Es ist das genaue
+2:1-Resampling in ffmpeg 9.1, nicht der Encoder und nicht `loudnorm`.
+
+**Entscheidung.** `render_u02_video.py` zieht den Ton als PCM, resampelt mit `afconvert`
+(macOS) auf 48 kHz, misst die Lautheit mit `loudnorm=print_format=json` und setzt den Pegel
+mit einer festen Verstärkung auf −16 LUFS plus `alimiter` bei −1,5 dBFS; das Video wird nur
+kopiert (`-c:v copy`), ein `-ar` steht nicht mehr im ffmpeg-Aufruf. Der Ton-Pass dauert damit
+drei Sekunden statt „hängt“.
+
+**Verworfen.** AAC bei 24 kHz belassen (zulässig, aber beide Fassungen sollen gleich klingen);
+`-ar 48000` mit anderen Resampler-Optionen umgehen (nicht reproduzierbar, der Fehler sitzt im
+2:1-Pfad).
+
+## 2026-11-29 — Sprechstimme ohne Stückwerk: absatzweise, Pausen gekappt
+
+**Befund.** Die erste XTTS-Fassung (5:54) hatte 61 Pausen ≥ 0,5 s mit zusammen 36,1 s; die
+Stimme klang, als wäre sie aus Einzelsätzen zusammengesetzt. Ursache: `split_sentences=True`
+synthetisierte jeden Satz separat. Zusätzlich ließ XTTS in Absätzen über 253 Zeichen Text weg
+(Folie 2: der letzte Satz fehlte), und in Folie 2 stand eine 4,9-s-Lücke mitten im Absatz.
+
+**Entscheidung.** `render_u02_video.py` liest je Absatz in einem Zug (`split_sentences=False`),
+teilt Absätze über 240 Zeichen an Satzgrenzen (32 Stücke für 9 Folien), befreit jedes Stück an
+den Rändern von Stille, verbindet mit 0,16 s (im Absatz) bzw. 0,22 s (zwischen Absätzen) und
+kürzt Pausen über 0,9 s auf 0,35 s. Der Ton wird aus den gepolsterten WAVs gebaut — nicht aus
+den neun MP4s, das verschob ihn um bis zu eine Sekunde gegen das Bild.
+
+**Ergebnis (gemessen).** `Do_Trung_vorleistung.mp4`: 304,8 s (5:05), 10,24 MB, −16,1 LUFS,
+True Peak −1,4 dBTP, 12 Pausen ≥ 0,5 s mit 9,1 s (vorher 61 mit 36,1 s), an jeder Foliengrenze
+−91 dBFS Stille; Whisper 10,7 % Wortfehler über 629 Wörter, keine fehlende Passage mehr.
+
+**Verworfen.** Satzweise Synthese (Ursache des Stückwerks); Absätze über 253 Zeichen am Stück
+lassen (XTTS lässt dort Text weg); Pausen ganz entfernen (klingt atemlos).
+
+## 2026-11-29 — ffmpeg 9.1: auch der native AAC-Encoder hängt; aac_at übernimmt
+
+**Befund.** Nach dem Resampling-Problem blieb ffmpeg erneut bei 48 Byte stehen — diesmal schon
+beim reinen Kodieren: fünf Sekunden Stille nach AAC (`-c:a aac`) hängen bei 99 % CPU, bei jeder
+Abtastrate und Kanalzahl; `aac_at` (AudioToolbox) kodiert dieselbe Datei in unter einer Sekunde.
+
+**Entscheidung.** Alle Ton-Ausgaben im Skript laufen über `AAC = "aac_at"`. Video und Ton werden
+getrennt gebaut: Video per `-c:v copy` aus den Segmenten, Ton aus den gepolsterten WAVs, danach
+ein einziger Mux-Lauf mit `-shortest`.
+
+**Verworfen.** Den nativen Encoder mit anderen Optionen probieren (hängt reproduzierbar auch bei
+Stille); AAC bei 24 kHz belassen (die Abgabe soll 48 kHz haben).
+
+## 2026-11-29 — Redefluss verdichtet: Pausen über 0,34 s auf 0,26 s
+
+**Befund.** Nach dem absatzweisen Lesen blieben 10 Pausen ≥ 0,35 s mit 10,0 s **im Redetext**
+(0,50–0,90 s) und 0,16/0,22 s an den Stücknähten. Für das Ohr war das weiter hörbar als
+„ghép giọng“ (zusammengesetzte Stimme).
+
+**Entscheidung.** Die Stücke werden an den Rändern auf 0,03/0,06 s beschnitten und mit 0,10 s
+(im Absatz) bzw. 0,14 s (zwischen Absätzen) verbunden; `cap_pauses` kürzt alles über 0,34 s
+auf 0,26 s. Die absichtlichen Pausen an den Foliengrenzen entstehen erst danach beim Polstern
+der Segmente und bleiben unangetastet.
+
+**Ergebnis (gemessen).** `Do_Trung_vorleistung.mp4`: 304,85 s (5:05), 10,24 MB, −16,1 LUFS,
+True Peak −1,4 dBTP, Pegel je Folie −15,7 bis −16,9 dBFS, an jeder Foliengrenze −91 dBFS.
+Stille-Ereignisse ≥ 0,35 s: acht Foliengrenzen (0,63–0,67 s), Vorlauf 0,61 s, Nachlauf 1,41 s —
+**keine** im Redetext (vorher 10 mit 10,0 s). Whisper: 9,2 % Wortfehler über 629 Wörter.
+
+**Verworfen.** Pausen ganz entfernen (klingt atemlos und schneidet Satzenden an).
+
+## 2026-11-29 — Harte Nähte: Ein-/Ausblenden und 60 ms Crossfade
+
+**Befund.** Die Nähte waren nicht durch die Pausenlänge hörbar, sondern durch den harten
+Einsatz: alle 32 Stücke endeten mit Stille (−91 dBFS), begannen aber ohne Ausblendung bei
+−14 bis −35 dBFS in den ersten 30 ms. Ein Stück über 436 Zeichen zeigt zugleich die Grenze des
+Modells: der letzte Satz fehlte (WER 30 %), längere Stücke sind also kein Ausweg.
+
+**Entscheidung.** `TRIM_SILENCE` beschneidet die Ränder und blendet ein/aus (30 ms vorn,
+40 ms hinten); `join_wavs` legt an jede Naht 60 ms `acrossfade` (Pause bleibt 0,12 s im Absatz,
+0,16 s zwischen Absätzen, weil die Überlappung vorher aufgeschlagen wird).
+
+**Ergebnis (gemessen).** `Do_Trung_vorleistung.mp4`: 304,9 s (5:05), 10,24 MB, −16,2 LUFS,
+True Peak −1,4 dBTP, Pegel je Folie −15,7 bis −16,9 dBFS, an jeder Foliengrenze −91 dBFS;
+im Redetext keine Pause ≥ 0,35 s; Whisper 9,9 % Wortfehler über 629 Wörter, keine fehlende
+Passage. Der Pegelhub an den Innen-Nähten sinkt über 5 ms von median 21,7 auf 18,3 dB.
+
+**Verworfen.** Stücke über 400 Zeichen (XTTS lässt Text weg); Absätze zu ganzen Folien
+zusammenfassen (Überschreitung der 400-Token-Grenze).
+
+## 2026-11-29 — Nähte: Satzgrenzen, absichtliche Pausen, Pegel- und Nennpegelabgleich
+
+**Befund.** Die Nähte lagen zwar an Satzgrenzen, aber die Pausen waren mit 0,12 s zu kurz, um als
+Satzende zu zählen; die Stücke unterschieden sich im Sprachpegel um 3,1 dB und im Nennpegel um bis
+zu 102,5 dB (digitale Null gegen Atem im Stück). Ein längerer Crossfade ändert daran nichts, weil
+er nur die Amplitude an der Kante glättet.
+
+**Entscheidung.** `speech_plan()` teilt nur an Satzgrenzen (Sätze bleiben ganz, längster 125
+Zeichen) und gruppiert bis 240 Zeichen; alle Stücke werden auf den Median-Sprachpegel gezogen
+(±4 dB) und mit einer Pause von 0,36 s (0,42 s am Absatzende) verbunden. Unter der ganzen Spur
+liegt ein Grundrauschen von −60 dB, damit Pausen nicht auf digitale Null fallen. `cap_pauses`
+läuft je Stück statt über die verbundene Folie, damit die absichtlichen Pausen erhalten bleiben.
+
+**Ergebnis (gemessen).** 23 Nähte, alle an einer Satzgrenze; Pausen 0,35–0,43 s (Median 0,41;
+vorher 0,13–0,24 s). Sprachpegel-Streuung 3,1 → 0,26 dB; Nennpegel in den Pausen −77,0 bis
+−75,6 dBFS (Streuung 1,5 dB statt 102,5 dB). Pegelanstieg über 5 ms 29,0 → 27,5 dB (Median).
+Video: 306,5 s, 10,39 MB, −16,2 LUFS, TP −1,3 dBTP, `verify_u02_video.py` bestanden, Whisper
+10,8 % über 629 Wörter, keine fehlende Passage.
+
+**Verworfen.** Priming (vorigen Satzteil mitsprechen, Überhang per Whisper-Zeitstempel
+abschneiden): |ΔF0| an der Naht 1,48 → 3,19 Halbtöne, also schlechter. Piper als Abgabe
+(79 Pausen ≥ 0,28 s, Nennpegel-Streuung 92,2 dB, digitale Null an jeder Pause, Pegelanstieg
+13,9 dB) — bleibt Alternative, die Abgabe behält die eigene Stimme.
+
+## 2026-11-29 — Grafiken der U02 geprüft und korrigiert
+
+**Befund.** In der PPTX (und damit im Video) saßen die Balken der Fassung A nicht auf der
+Grundlinie: `ylim` begann bei 39,2 (Folie 2/7) bzw. 39,0 (Folie 7), die Balken aber bei 40 — sie
+schwebten 0,8–1,0 Einheiten über der Achse. Im Vergleichspanel der Folie 7 hatte Fassung B keine
+Wertzahlen, auf Folie 2 schnitt der Bildrand die Zahlen 50/60 halb ab, und eine Beschriftung der
+Wertachse fehlte ganz.
+
+**Entscheidung.** `set_ylim(40, …)` für alle A-Achsen (Grundlinie = 40, Balken sitzen auf),
+`set_ylabel("Einheiten")` für A und C, Wertzahlen als `annotate` mit Punkt-Offset unter der Achse
+statt fester Datenkoordinaten, Zahlen 50/60 auch im Piktogramm der Folie 7, `bottom=0.16` im
+Zweipanel-Bild gegen den Beschnitt. Der PDF-Entwurf war bereits stimmig (Achsen 40–60 bzw. 0–60,
+Zahlen 10/20, Flächen 1,00/1,44, 20/100/44 %, Lie Factor 5,00/2,20/1,00) und blieb unverändert.
+
+**Ergebnis.** PPTX und MP4 neu gebaut, Ton aus denselben Spuren (keine neue Sprachsynthese):
+306,5 s, 10,39 MB, `verify_u02_video.py` bestanden, −16,2 LUFS, TP −1,3 dBTP.
+
+## 2026-11-29 — PDF-Entwurf an die korrigierte PPTX angeglichen
+
+**Anlass.** Die PPTX hatte nach der Grafikprüfung eine beschriftete Wertachse und eine A-Achse,
+die bei 60 endet; der TikZ-Entwurf zeigte weiter 40–64 und keine Achsenbeschriftung.
+
+**Entscheidung.** In `U02_Lie_Factor_Entwurf.tex` endet die A-Achse bei 60 (`\draw (0,40) -- (0,60);`),
+und Fassung A und C tragen ein um 90° gedrehtes Label `Einheiten` links der Tickzahlen
+(A bei y=50, C bei y=34). Sonst unverändert; Satz und Zahlen bleiben gleich.
+
+**Gebaut.** Mit `tectonic` (kein TeX-Install im PATH, keine Zwischendateien im Ordner):
+`U02_Lie_Factor_Entwurf.pdf`, 46,6 KiB, eine Seite. Gerendert geprüft: Achsen 40–60 bzw. 0–68,
+Label auf beiden Seiten, keine Überlappung.
+
+## 2026-11-29 — A-Achse in PPTX auf 60 gesetzt, Video ohne neue Sprachsynthese neu gebaut
+
+**Anlass.** PPTX zeichnete die A-Achse bis 62,5 (Vergleichspanels bis 62), der PDF-Entwurf endet bei 60.
+
+**Entscheidung.** PDF-Wert ist maßgeblich: `fig_a` `ylim(40, 62.5)` → `(40, 60)`, ebenso die A-Panels in
+`fig_ab` und `fig_abc` (`(40, 62)` → `(40, 60)`). Die Beschriftung „Achse 40 – 60" sitzt jetzt über der
+Achse (`va="bottom"`, `clip_on=False`), `top` von 0,95 auf 0,88, sonst unverändert.
+
+**Ton unangetastet.** `raw01…raw09.wav` vor/nach dem Lauf per MD5 verglichen: identisch; Tempo-Faktor
+1,150, Lautheit −16,2 LUFS / TP −1,3 dBTP wie zuvor. Neu gerendert wurden nur Folienbilder und Video
+(`/tmp/remux.py`, `cap=False`, `floor_db=FLOOR_DB`).
+
+**Ergebnis.** `Do_Trung_vorleistung.mp4`: 306,5 s, 10,39 MB, `verify_u02_video.py` → bestanden;
+Folien 3 und 7 als Bild geprüft: Achse 40–60, Label „Einheiten", Balkenspitze auf Achsenende.
+
+## 2026-11-29 — Test Qwen3-TTS lokal (Variante B), eine Folie als Vergleich
+
+**Anlass.** Die geklonte XTTS-Stimme klingt weniger flüssig als das trainierte Piper-Modell
+`thorsten-high`; geprüft werden sollte ein neueres Klon-Modell, bevor der Ton der Abgabe
+ausgetauscht wird.
+
+**Aufbau.** `mlx-audio 0.6.8` in eigenem venv (`_build/qwen2`, Python 3.12, Apple M4, MLX),
+Modell `mlx-community/Qwen3-TTS-12Hz-1.7B-Base` (8bit und bf16, Apache-2.0), Klon aus 8,3 s
+von `stimme/stimme.m4a` (11,6–19,9 s, Satz 2 der Aufnahme) mit **exaktem** Transcript; der
+Whisper-Text der Aufnahme taugt nicht als `ref_text` („Eichheiten“, „Leihfaktor“).
+
+**Messung, Sprechtext Folie 3 (71 Wörter), Lautheit auf −20 dBFS RMS angeglichen:**
+
+| Variante | Dauer | vorher RMS | Peak | Rolloff 95 % | WER (Whisper small) |
+|---|---|---|---|---|---|
+| XTTS v2 (Abgabe jetzt) | 29,81 s, 8 Stücke | −15,9 dB | 0,0 dB | 779 Hz | 11,3 % |
+| Qwen3-TTS 1.7B 8bit | 29,68 s, **1 Stück** | −34,1 dB | −16,1 dB | 687 Hz | **8,5 %** |
+| Qwen3-TTS 1.7B bf16 | 26,80 s, **1 Stück** | −34,4 dB | −16,9 dB | 650 Hz | **8,5 %** |
+
+**Befund.** Qwen liest die Folie in einem Zug (0 statt 8 Stücke → 0 statt 7 Nähte), mit
+weniger Wortfehlern; bf16 spricht von sich aus ~10 % schneller als XTTS, das drückt den
+nötigen `atempo`-Faktor. Nachteil in den Zahlen: weniger Höhen (650–687 statt 779 Hz) und
+deutlich leiserer Ausgang (wird ohnehin normalisiert). Beide Modelle verhören „ein Fünftel
+größer“ (XTTS: „1,5 größt“, Qwen: „fünfter Größe“) — der Satz ist ein Kandidat für eine
+klarere Formulierung.
+
+**Hörvergleich.** `_build/u02/ab-slide3.wav` (89 s): 1) XTTS, 2) Qwen 8bit, 3) Qwen bf16,
+je gleiche Lautheit und 0,9 s Pause. Gehört hat die Datei niemand — die Entscheidung, ob
+getauscht wird, steht noch aus.
+
+## 2026-11-29 — Qwen3-TTS bf16 für alle neun Folien, 19-s-Referenz, eigene Hörprobe
+
+**Anlass.** Die eine Testfolie überzeugte bei den Nahtstellen (0 statt 7), die Referenz war
+aber nur 8,3 s lang. Gewünscht: längerer Klon (≈20 s) und ein vollständiges Video zum Hören,
+ohne die Abgabe zu ersetzen.
+
+**Aufbau.** `--engine qwen` in `render_u02_video.py`: Modell
+`mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16`, Referenz 1,15–20,00 s aus `stimme.m4a`
+(Satz 1–2, **18,9 s**) mit dem Transcript aus `Aufnahme-Anleitung.md`; **eine** Generierung je
+Folie, danach nur Pegel auf den Median der neun Folien, `cap=False`, Grundrauschen −60 dB.
+
+**Ergebnis.** `Do_Trung_vorleistung_qwen-bf16-ref20.mp4`: 304,33 s (5:04), 10,28 MB,
+−16,5 LUFS, TP −1,4 dBTP, Pegel je Folie −16,5…−15,3 dBFS, Bildabweichung 0,11–0,41, an
+alle acht Foliengrenzen −53 dBFS; `verify_u02_video.py` → **bestanden**. Sprache 298,9 s,
+Tempo-Faktor **0,998** (kein `atempo` nötig). Folie 3: 28,95 s statt 29,81 s (XTTS).
+
+**Was die längere Referenz nicht brachte.** WER auf Folie 3 bleibt bei 11,3 % (mit 8,3 s:
+8,5 %), Rolloff 95 % fällt auf 612 Hz (8,3 s: 650 Hz) — ruhiger und näher an XTTS' Tempo,
+aber nicht fehlerärmer und etwas dunkler. Der letzte Satz („richtig sind 20 Prozent“) ist
+vorhanden; Whisper hört „Wichtig sind“. „Ein Fünftel größer“ bleibt der Fehler aller drei
+Engines (XTTS „1,5 größt“, Qwen „fünfter Größe“).
+
+**Abgabe unverändert.** `Do_Trung_vorleistung.mp4` vor/nach dem Lauf per MD5 verglichen:
+identisch (`3a07e9520ad2eb973b8003929e741ad3`, 10 894 720 Byte). Die Hörprobe liegt als
+`Do_Trung_vorleistung_Qwen3-TTS-bf16_Hoerprobe.mp4` daneben.
+
+## 2026-11-29 — Fassung B auf gemeinsame Grundlinie, Wertlabels zentriert
+
+**Anlass.** Rückmeldung zu den Folien: das B-Piktogramm wirke „lửng lơ“ (schwebend), und die
+Zahlen unter den Balken stünden versetzt.
+
+**Änderung.** In `fig_ab` und `fig_abc` bekommt das B-Panel `anchor="S"`, `ylim(0, 1.3)` und
+eine gezeichnete Grundlinie; sein Titel wird per `_title_over` auf die Höhe der A/C-Titel
+gehoben (die equal-aspect-Box ist vertikal kürzer, ihr Titel saß sonst tiefer). Die Wertlabels
+unter den Balken standen auf `0,86/1,86` statt auf den Balkenmitten `0,55/1,55`; die
+`gelesen/richtig`-Zeilen wurden auf die Balkenmitte statt auf die Achsenboxmitte gesetzt.
+`fig_b` (Folie 4) bekam ebenfalls eine Grundlinie.
+
+**Messung an den gerenderten Frames.** Folie 2: Label 1148 px vs. Balkenmitte 1148 px,
+Label 1274,5 vs. 1274. Folie 7: A-Captions 382/384,5 vs. Balkenmitte 384,8; C-Captions
+1565/1567,5 vs. 1567,5. Titel A/B/C auf einer Höhe; B-Grundlinie auf Höhe der A-Achse.
+PPTX neu gebaut (173 KiB, 9 Folien), Frames und beide Videos daraus gerendert.
+
+## 2026-11-29 — Dritte Stimme: Chatterbox Multilingual V3 (Repo VoiceStudio)
+
+**Anlass.** Neun „free repos“ aus einem Reel; zu prüfen war, welches für die Stimme taugt.
+
+**Auswahl.** Nur die VoiceStudio-Projekte sind TTS: `msrbuilds/voice-studio` bündelt
+Chatterbox Multilingual V3, OmniVoice, VibeVoice, Kokoro, Qwen3-TTS; `debpalash/VoiceStudio`
+ist eine macOS-App mit OmniVoice. OpenWhispr ist STT (Whisper/Parakeet), Open Generative AI
+macht Bild/Video, die übrigen sechs (OpenSEO, AppFlowy, OpenProject, Cal.diy, Chatwoot, Cap)
+haben keine Sprachsynthese.
+
+**Aufbau.** `msrbuilds/voice-studio` nach `_build/voice-studio` geklont, dessen Engine
+`chatterbox-tts 0.1.7` (ResembleAI/chatterbox, MIT, 23 Sprachen inkl. Deutsch, ~500 MB) in
+`_build/chatterbox` installiert. Zwei Fallstricke: das PyPI-Paket `perth` ist nicht das
+benötigte `resemble-perth`, und dessen `pkg_resources`-Import braucht `setuptools<81`.
+
+**Messung Folie 3, dieselbe 19-s-Referenz.** 22,64 s, RTF **5,43** (CPU), Rolloff 648 Hz,
+WER 12,7 %, Peak −12,1 dBFS; Transkript vollständig, aber „Balken“ wird hörbar zu „Balkon“.
+Deutlich schneller als XTTS (29,81 s) und Qwen (28,95 s).
+
+**Ergebnis.** `_build/u02/ab-slide3-3engines.wav` (84,1 s): 1 XTTS, 2 Qwen bf16, 3 Chatterbox.
+Brauchbar als dritte Option, aber schneller und mit Aussprachefehler; keine Abgabe.
+
+## 2026-11-29 — Qwen3-TTS ist die Abgabe; XTTS und Piper sind gelöscht
+
+**Entscheidung.** Die Vorleistung U02 wird ausschließlich mit **Qwen3-TTS 1.7B bf16**
+(`mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16`, MLX, Apache-2.0) gesprochen;
+`Prüfungsvorleistung/U02_Video/Do_Trung_vorleistung.mp4` ist die Abgabe. Gelöscht sind die
+Piper-Fassung, alle XTTS-MP4s, die Qwen-Hörprobe, `_build/tts` (1,4 GB), `_build/piper`
+(371 MB), das alte Audio samt Nähten und Segmentplänen sowie `voice-eval` und die alten
+Prüfbilder.
+
+**Grund.** Die Person will eine Fassung statt einer Auswahl, und zwar die Qwen-Fassung. Sie
+klingt näher an der Aufnahme und braucht keine Nahtreparatur: jeder Absatz ist ein eigener
+Durchlauf, die Übergänge liegen zwischen Absätzen. Für weitere Aufgaben bleiben `_build/qwen2`
+(619 MB, mlx-audio 0.6.8) und `_build/venv` (Folien, Prüfung) stehen, dazu
+`_build/u02/audio/qwen/raw01–09.wav` und `segments-qwen.json`; das Modell selbst liegt im
+HuggingFace-Cache.
+
+**Verworfene Alternativen.** XTTS v2 als Abgabe behalten (satzweise Synthese, 23 Nähte,
+0,35–0,43 s Pausen) — ältere Stimme und von der Person abgelehnt. Piper `thorsten-high` als
+Kunststimme — keine geklonte Stimme. Die Qwen-Hörprobe als zweite Datei neben der Abgabe —
+zwei Fassungen stiften nur Verwechslung.
+
+**Messwerte der neuen Fassung.** 308,6 s, 10,38 MB, H.264 1920×1080, AAC 48 kHz,
+−16,5 LUFS, TP −1,4 dBTP, Pegel je Folie −16,3 bis −15,7 dBFS, Foliengrenzen −55,0 bis
+−53,5 dBFS, Bildabweichung 0,11–0,41; `verify_u02_video.py` bestanden.
+
+## 2026-11-29 — Folie 5 ruhiger, „Lie Factor“ englisch, Folie 6 mittig, Doppelpunkt statt Bindestrich
+
+**Entscheidung.** (1) Folie 5 wird in acht Absätze gesprochen (je 0,40 s Pause) und
+zusätzlich auf 0,94 Tempo gestreckt. (2) „Lie Factor“ steht überall als **„Lei Fekter“** im
+TTS-Text, damit es englisch klingt — mit derselben Stimme, ohne Fremdclip. (3) Die
+Beschriftungen 50/60 unter den Balken von Fassung C sitzen auf der Spaltenmitte (0,55/1,55
+statt 0,86/1,86). (4) In den Folien ersetzt ein Doppelpunkt den Gedankenstrich, das folgende
+Wort wird groß geschrieben.
+
+**Grund.** Folie 5 lief mit 2,87 Wörtern/s hörbar schneller als die übrigen Folien; jetzt
+2,39 Wörter/s (62,8 s für 150 Wörter), dieselbe Rate wie Folie 7. „Lie Factor“ ist ein
+englischer Fachbegriff; die deutsche Aussprache („Lieffaktor“) klang falsch. Die Zahlen
+50/60 standen rechts neben der Spalte statt darunter. Der Gedankenstrich wirkte in den
+Folien wie ein Bindestrich; der Doppelpunkt trennt sauber und ist als Satzzeichen eindeutig.
+
+**Verworfene Alternativen.** Ein englischer Referenzclip für „Lie Factor“ (die Stimme
+wechselt, Naht mitten im Satz) und die deutsche Aussprache (falsch). Bei Folie 5 nur größere
+Pausen (die Absätze selbst blieben schnell). Bei Folie 6 die Achse verschieben (die Balken
+sitzen bereits richtig auf 0).
+
+**Beleg.** `segments-qwen.json`; `verify_u02_video.py` (308,6 s, bestanden); Whisper medium:
+„50“, „0,95 und 1,05“, „Lie-Factor“; `_build/u02/frames/frame-5.png`, `frame-6.png`,
+`frame-7.png`.
+
+## 2026-11-29 — Erklärung zur Prüfungsvorleistung als Ablehnung
+
+**Entscheidung.** Eingereicht wird `Prüfungsvorleistung/Do_Trung_ablehnung.pdf` (Quelle
+`Do_Trung_ablehnung.tex`, 29.11.2026 mit `tectonic` gesetzt, eine Seite A4). Darin wird die
+Präsentation der Prüfungsvorleistung in der Veranstaltung mit Livestream und ohne
+Aufzeichnung **abgelehnt**. Der Dateiname folgt der Vorgabe
+`Nachname_Vorname_ablehnung.pdf` (Übungsblatt S. 1).
+
+**Grund.** Die Person hat am 29.11.2026 die Ablehnung verlangt. Die Erklärung betrifft nur
+die Form der Übertragung; sie sagt nichts über die Abgabe der Lösung aus (U02, Variante A).
+
+**Verworfene Alternative.** Eine `Do_Trung_zustimmung.pdf` mit Zustimmung zu Livestream und
+ohne Aufzeichnung — von der Person nicht gewollt. Keine zweite Fassung daneben, weil
+hochgeladene Dateien in Stud.IP nicht gelöscht werden können und eine Neufassung `_VXX` vor
+der Endung bräuchte (Übungsblatt S. 1).
+
+**Beleg.** `Prüfungsvorleistung/Do_Trung_ablehnung.pdf`; offen bleibt nur die
+handschriftliche Unterschrift.
+
+## 2026-11-29 — Übergänge ohne Kreuzblende, „44 Prozent“ ausgeschrieben
+
+**Entscheidung.** Zwischen zwei Absätzen steht nur noch die kurze Pause (0,26 s); der
+natürliche Ausklang jedes Absatzes (0,20 s) bleibt stehen, und die Teile werden ohne
+Kreuzblende aneinandergehängt. Auf Folie 5 heißt es „… 0,44, also vierundvierzig Prozent.“,
+und der Satz lautet „Die relative grafische Änderung ist 0,44“ statt mit Doppelpunkt.
+
+**Grund.** Die Kreuzblende überlappte 40 ms, lag aber vollständig im 70 ms Vorlauf, den
+`TRIM_SILENCE` stehen lässt — sie hat keinen Laut angeschnitten. Geändert haben sich Pause
+und Ausklang: Statt einer 0,40-s-Pause, die zu einem großen Teil aus digitaler Stille
+bestand, bleiben jetzt 0,20 s des natürlichen Ausklangs stehen, dazu 0,26 s Pause. Die
+Absatzgrenzen liegen bei 0,39–0,49 s, der Median der natürlichen Pausen innerhalb eines
+Absatzes bei 0,41 s (18 Pausen zwischen 0,30 und 0,90 s auf Folie 5). „44“ wurde als Zahl
+verschluckt; ausgeschrieben und mit „ist“ statt Doppelpunkt ist die Zahl vollständig:
+Whisper (medium) hört „0,44, also 44 Prozent“ — eine erste Neugenerierung sagte „45“, die
+wurde verworfen und der Absatz mit einer geprüften Aufnahme ersetzt.
+
+**Verworfene Alternativen.** Kreuzblende mit längerer Überlappung (erst über 70 ms würde
+sie den ersten Laut anschneiden). Pause ganz weglassen (Absätze kleben). Nur die Pause
+verlängern (die Pause war nicht zu kurz, sondern zu leer).
+
+**Messwerte.** 308,9 s, 10,39 MB, H.264 1920×1080 @ 30 fps, AAC 48 kHz mono, −16,6 LUFS,
+TP −1,4 dBTP, Pegel je Folie −16,4 bis −15,7 dBFS, Foliengrenzen −55,6 bis −54,0 dBFS,
+Bildabweichung 0,11–0,41; `verify_u02_video.py` bestanden. Folie 5: 63,8 s für 151 Wörter
+(2,37 Wörter/s). Beim ersten Lauf fehlten im Filtergraph die Semikolons (ffmpeg Exit 234);
+das ist behoben, `--reuse` baut das Video aus vorhandenen Absatz-Audios neu.

@@ -29,6 +29,7 @@ in `Wissen_Informationsvisualisierung/_tools/`, die bewusst gleich gehalten sind
 | `e-Portfolio/Programmcode/` | **Ablage.** Programmcode, den Ergebnissen zugeordnet. |
 | `Wissen_Informationsvisualisierung/` | **Gedächtnis.** Obsidian-Vault mit Start, Kurs, Vorlesungen, Gruppe, Portfolio, Plan. |
 | `Wissen_Informationsvisualisierung/_tools/` | `ingest.py`, `board_sync.py`, `sync_pull.sh`, `daily.sh`, `daily_guard.sh`, `discord_notify.py`, `author_guard.py`. |
+| `Wissen_Informationsvisualisierung/_tools/video/` | **Bau der Vorleistung:** `build_u02_slides.py` (Abbildungen, PPTX im Vorlesungsstil), `render_u02_video.py` (Folienbilder, Stimme über Qwen3-TTS 1.7B, MP4), `verify_u02_video.py` (Dauer, Größe, Codecs, Loudness, Pegel je Folie, Bildvergleich), `U02_Sprechtext.md` (Sprechtext je Folie). Schreibt nach `_build/u02/` und `Prüfungsvorleistung/U02_Video/`. |
 | `Wissen_Informationsvisualisierung/_tools/freebuff-preview/` | **Bau der Freebuff-Vorschau:** `build.sh` (ein Aufruf), `build_page.py` (Patch der Seite), `worker.js`, `deploy.json`, `package.json`/`package-lock.json`. Schreibt nur nach `_build/freebuff-preview/`. |
 
 **Quelle der Wahrheit sind die Dateien in diesem Repository.** Eine Kopie derselben Skripte in einer Freebuff-Skill (`cloud-session-sync`) dient nur dazu, ein anderes Repository aufzusetzen; bei Abweichung zählt die Datei im Repo, und die Skill-Kopie wird danach nachgezogen.
