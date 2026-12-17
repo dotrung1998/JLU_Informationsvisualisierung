@@ -21,13 +21,13 @@ menschliche Checkliste. **Nur belegte Daten** stehen in `_tools/fristen.json`; T
 ([[Offene Entscheidungen]]).
 
 <!-- AUTO:START -->
-**Fristen (automatisch, Stand 2026-12-16)**
+**Fristen (automatisch, Stand 2026-12-17)**
 
 | Termin | Was | Abstand | Wer |
 |---|---|---|---|
-| 2027-03-31 | Vollständiges Portfolio + Programmcode in Stud.IP abgeben | in 105 Tagen | person |
-| 2027-04-09 | Blockseminar Tag 1: Präsentation des Gruppenteils | in 114 Tagen | team |
-| 2027-04-10 | Blockseminar Tag 2 | in 115 Tagen | team |
+| 2027-03-31 | Vollständiges Portfolio + Programmcode in Stud.IP abgeben | in 104 Tagen | person |
+| 2027-04-09 | Blockseminar Tag 1: Präsentation des Gruppenteils | in 113 Tagen | team |
+| 2027-04-10 | Blockseminar Tag 2 | in 114 Tagen | team |
 
 Board: 4 von 14 Karten erledigt. Details in [[Board]], Quellenstand in [[Abgaben (auto)]].
 
